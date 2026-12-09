@@ -101,7 +101,7 @@ Music and synthesized effects receive a 50% output boost after compression, incl
 
 Development and verification commands are in [AGENTS.md](AGENTS.md). Test evidence and remaining verification limits are in [TEST-REPORT.md](TEST-REPORT.md).
 
-Source lives at [mtschoen/polyphase](https://github.com/mtschoen/polyphase). Pushes to `main` run lint, formatting, unit coverage and the production build before GitHub Actions deploys to Pages. `npm run build:pages` sets the `/polyphase/` asset prefix; `npm run preview -- --base=/polyphase/` previews that build locally.
+Source lives at [mtschoen/polyphase](https://github.com/mtschoen/polyphase). Pushes to `main` run lint, formatting, unit coverage and the production build (Web game workflow), then Build Pages and Publish Pages deploy the site. The shared pipeline is documented in [docs/web-game-pipeline.md](docs/web-game-pipeline.md). `npm run build:pages` sets the `/polyphase/` asset prefix; `npm run preview -- --base=/polyphase/` previews that build locally.
 
 ### Preview a PR or branch online
 
@@ -111,7 +111,7 @@ New commits update that URL; closing or merging the PR removes it. The preview u
 the PR's exact head commit, so it does not require merging first. Fork PRs are skipped.
 
 For an existing PR or any branch, open
-[Actions > Publish Polyphase](https://github.com/mtschoen/polyphase/actions/workflows/pages.yml),
+[Actions > Build Pages](https://github.com/mtschoen/polyphase/actions/workflows/pages-build.yml),
 choose **Run workflow**, leave **Use workflow from** set to **main**, and enter the PR
 number (such as `4`) or branch name in **preview**. The completed run's **deploy**
 summary contains the link. Branch previews use a stable name plus a hash under
