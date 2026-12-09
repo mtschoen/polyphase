@@ -113,17 +113,19 @@ the PR's exact head commit, so it does not require merging first. Fork PRs are s
 For an existing PR or any branch, open
 [Actions > Build Pages](https://github.com/mtschoen/polyphase/actions/workflows/pages-build.yml),
 choose **Run workflow**, leave **Use workflow from** set to **main**, and enter the PR
-number (such as `4`) or branch name in **preview**. The completed run's **deploy**
-summary contains the link. Branch previews use a stable name plus a hash under
+number (such as `4`) or branch name in **preview**. The triggered
+[Publish Pages](https://github.com/mtschoen/polyphase/actions/workflows/pages.yml) run's **deploy**
+job summary contains the link. Branch previews use a stable name plus a hash under
 `branch-preview/`; rerun the form to refresh them, or select **remove** to delete one.
 An empty preview field republishes production while preserving existing previews.
 
-Production and previews share one Pages site. The workflow always builds production
-from `main`, preserves other previews on the generated `gh-pages` branch, and publishes
-one combined artifact. Keep Pages set to **GitHub Actions** and keep the `github-pages`
+Production and previews share one Pages site. Build Pages builds production from `main`
+and the requested preview; Publish Pages then merges them with the other previews stored
+on the generated `gh-pages` branch and deploys one combined artifact. Keep Pages set to **GitHub Actions** and keep the `github-pages`
 environment restricted to `main`. A separate environment name does not isolate a Pages
-deployment. Preview code builds in read-only jobs without secrets, saved credentials
-or shared caches; the publishing jobs only handle static files. Browser settings and
+deployment. Preview code builds only in Build Pages' read-only jobs without secrets, saved credentials
+or shared caches; Publish Pages runs from the default branch and only handles static files
+(see [docs/web-game-pipeline.md](docs/web-game-pipeline.md)). Browser settings and
 local scores share the site's origin, so previews can see the same local storage.
 
 Original artwork, synthesis, musical arrangement and game implementation. The melody is traditional; no game recording or modern game arrangement is reused. MIT license for this project. Three.js and bundled fonts retain their own licenses.
